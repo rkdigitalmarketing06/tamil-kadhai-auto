@@ -41,12 +41,16 @@ if os.path.isdir(arg):  # a folder of scripts: one voice each, ig/out/<script>.w
     jobs = [(os.path.join(arg, f), os.path.splitext(f)[0]) for f in sorted(os.listdir(arg)) if f.endswith(".txt")]
 else:
     jobs = [(arg, None)]
+# A folder may hold style.md: its own directions, and every take is kept as <script>-<n>.wav to choose from.
+SFILE = os.path.join(arg, "style.md")
+OWN = open(SFILE, encoding="utf-8").read().strip() + "\n\n<script>\n" if os.path.isdir(arg) and os.path.exists(SFILE) else None
+takes = 0
 for path, tag in jobs:
   text = open(path, encoding="utf-8").read().strip()
   best = 0.0        # folder mode: up to 3 takes, keep the fastest, stop at the first brisk one
   for voice in VOICES:
       for model in MODELS:
-          body = {"contents": [{"parts": [{"text": (BRISK.format(s=weight(text) / 13) if tag else STYLE) + text + END}]}],
+          body = {"contents": [{"parts": [{"text": ((OWN or BRISK).format(s=weight(text) / (14 if OWN else 13)) if tag else STYLE) + text + END}]}],
                   "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
                       "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice.strip()}}}}}
           for attempt in range(3):
@@ -57,6 +61,12 @@ for path, tag in jobs:
                   r = json.load(urllib.request.urlopen(req, timeout=300))
                   pcm = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
                   name = f"{tag}.wav" if tag else f"voice-{voice.strip()}.wav"
+                  if OWN:
+                      takes += 1
+                      with wave.open(os.path.join(OUT, f"{tag}-{takes}.wav"), "wb") as w:
+                          w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
+                      log(f"{tag}-{takes}.wav: {model} {len(pcm) / 48000:.1f}s rate {weight(text) / (len(pcm) / 48000):.1f}")
+                      continue
                   if tag:
                       rate = weight(text) / (len(pcm) / 48000)
                       log(f"{name}: take {attempt + 1} {model} {len(pcm) / 48000:.1f}s rate {rate:.1f}")
