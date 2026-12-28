@@ -14,15 +14,22 @@ on:
     - cron: "10 8 * * *"    # 13:40 IST extra try (GitHub sometimes skips runs)
     - cron: "20 15 * * *"   # 20:50 IST extra try
     - cron: "40 16 * * *"   # 22:10 IST last try
+    # On 2026-12-28 GitHub skipped every morning run. More tries at quiet minutes; extra ones do nothing.
+    - cron: "23,37,53 4 * * *"
+    - cron: "7,23,37,53 5 * * *"
+    - cron: "7,23,43 6 * * *"
+    - cron: "13,43 7 * * *"
+    - cron: "37 8 * * *"
+    - cron: "13,43 9 * * *"
   workflow_dispatch:
     inputs:
       mode:
-        description: "post = post what is due | render-only = render one job and keep it as an artifact"
+        description: "post = post what is due (or only the job named below) | render-only = render one job | test-upload = Instagram takes it, nothing is published"
         default: post
         type: choice
-        options: [post, render-only]
+        options: [post, render-only, test-upload]
       job:
-        description: "job name for render-only, e.g. 2026-12-13-reel"
+        description: "job name, e.g. 2026-12-13-reel"
         default: ""
 
 permissions:
@@ -65,6 +72,10 @@ jobs:
         run: |
           if [ "${{ inputs.mode }}" = "render-only" ]; then
             python ig-auto/run_daily.py --render-only "${{ inputs.job }}"
+          elif [ "${{ inputs.mode }}" = "test-upload" ]; then
+            python ig-auto/run_daily.py --test-upload "${{ inputs.job }}"
+          elif [ -n "${{ inputs.job }}" ]; then
+            python ig-auto/run_daily.py --post "${{ inputs.job }}"
           else
             python ig-auto/run_daily.py
           fi
@@ -80,7 +91,7 @@ jobs:
           retention-days: 7
 
       - name: Save ledger and used pictures
-        if: always() && inputs.mode != 'render-only'
+        if: always() && inputs.mode != 'render-only' && inputs.mode != 'test-upload'
         run: |
           git config user.name "rk-ig-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
