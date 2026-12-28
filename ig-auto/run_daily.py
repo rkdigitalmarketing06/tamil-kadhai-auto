@@ -2,10 +2,12 @@
 
     python ig-auto/run_daily.py            # what the scheduled workflow runs
     python ig-auto/run_daily.py --render-only 2026-12-13-reel   # test render, no posting
+    python ig-auto/run_daily.py --test-upload 2026-12-13-reel   # Instagram takes the video, nothing is published
+    python ig-auto/run_daily.py --post 2026-12-13-reel          # post this one job now
 
 Jobs: ig-auto/queue/<date>-reel.json and <date>-story.json. Posted jobs move to ig-auto/done/.
-Ledger: state/ig-posted.json. A job from an earlier day that was never posted is posted too
-(late is better than missing), at most one reel and one story per run.
+Ledger: state/ig-posted.json. Today's own job always goes first. A missed job from an earlier day is
+posted only on a day that has no job of its own, so an old failure never blocks or doubles today's post.
 """
 import datetime as dt, glob, hashlib, json, os, shutil, subprocess, sys
 
@@ -79,13 +81,30 @@ def main():
         name = sys.argv[-1]
         make_video(os.path.join(Q, name + ".json"), os.path.join(ROOT, "out", name))
         return
+    if "--test-upload" in sys.argv:
+        name = sys.argv[-1]
+        job = json.load(open(os.path.join(Q, name + ".json"), encoding="utf-8-sig"))
+        video = make_video(os.path.join(Q, name + ".json"), os.path.join(ROOT, "out", name))
+        print("test upload:", ig.post(video, job["kind"] if "kind" in job else name.split("-")[-1],
+                                      job.get("caption", ""), publish=False, thumb=job.get("thumb_ms", 1200)))
+        return
+    only = sys.argv[-1] if "--post" in sys.argv else ""
     ledger = json.load(open(LEDGER, encoding="utf-8")) if os.path.exists(LEDGER) else {}
     now = now_ist()
+    today = now.date().isoformat()
     for kind in ("reel", "story"):
         jobs = sorted(glob.glob(os.path.join(Q, f"*-{kind}.json")))
-        due = [j for j in jobs if os.path.basename(j)[:10] < now.date().isoformat() or
-               (os.path.basename(j)[:10] == now.date().isoformat() and now.time() >= DUE[kind])]
-        due = [j for j in due if os.path.basename(j)[:-5] not in ledger]
+        jobs = [j for j in jobs if os.path.basename(j)[:-5] not in ledger]
+        mine = f"{today}-{kind}"
+        if only:
+            due = [j for j in jobs if os.path.basename(j)[:-5] == only]
+        elif any(os.path.basename(j)[:-5] == mine for j in jobs):
+            due = [j for j in jobs if os.path.basename(j)[:-5] == mine and now.time() >= DUE[kind]]
+        elif mine in ledger or any(k.endswith(kind) and str(v.get("posted_ist", "")).startswith(today)
+                                   for k, v in ledger.items()):
+            due = []
+        else:
+            due = [j for j in jobs if os.path.basename(j)[:10] < today and now.time() >= DUE[kind]]
         if not due:
             print(f"{kind}: nothing due")
             continue

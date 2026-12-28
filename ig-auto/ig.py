@@ -10,7 +10,7 @@ Secret IG_TOKEN: an Instagram-login token (starts IGAA...) or a Facebook-login t
 then IG_USER_ID must also be set). Videos go up by resumable upload, so no public hosting is needed.
 The token is never printed.
 """
-import datetime as dt, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+import datetime as dt, json, os, re, shutil, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 V = "v23.0"
 TOKEN = os.environ.get("IG_TOKEN", "").replace("\ufeff", "").strip()
@@ -55,27 +55,67 @@ def username():
     return call("GET", user_id(), {"fields": "username"}).get("username", "withlovedigitally")
 
 
+def wait_ready(cid, minutes=15):
+    """True when Instagram has finished the video, False when it refused it or took too long."""
+    st = {}
+    for _ in range(minutes * 6):
+        st = call("GET", cid, {"fields": "status_code,status"})
+        if st.get("status_code") == "FINISHED":
+            return True
+        if st.get("status_code") in ("ERROR", "EXPIRED"):
+            break
+        time.sleep(10)
+    print(f"container {cid}: {st.get('status_code')} {str(st.get('status'))[:200]}")
+    return False
+
+
+REPO, SHELF = os.environ.get("GITHUB_REPOSITORY", ""), "ig-videos"
+
+
+def shelf(video):
+    """Put the video on a public GitHub release for a few minutes, so Instagram can fetch it by link."""
+    name = f"reel-{int(time.time())}.mp4"
+    gh = lambda *a: subprocess.run(["gh", "release", *a, "-R", REPO], capture_output=True, text=True)
+    if gh("view", SHELF).returncode:
+        gh("create", SHELF, "--title", "IG videos (temporary)", "--notes", "Used by the posting robot.", "--latest=false")
+    copy = os.path.join(os.path.dirname(os.path.abspath(video)), name)
+    shutil.copy(video, copy)
+    r = gh("upload", SHELF, copy)
+    os.remove(copy)
+    if r.returncode:
+        raise ApiError(f"could not put the video on a public link: {r.stderr[:200]}")
+    return f"https://github.com/{REPO}/releases/download/{SHELF}/{name}", lambda: gh("delete-asset", SHELF, name, "-y")
+
+
 def post(video, kind, caption="", publish=True, thumb=1200):
     uid = user_id()
     size = os.path.getsize(video)
-    data = {"media_type": "STORIES" if kind == "story" else "REELS", "upload_type": "resumable", "is_ai_generated": "true"}
+    data = {"media_type": "STORIES" if kind == "story" else "REELS", "is_ai_generated": "true"}
     if kind != "story":
         data.update(caption=caption, share_to_feed="true", thumb_offset=str(thumb))
-    c = call("POST", f"{uid}/media", data=data)
+    c = call("POST", f"{uid}/media", data=dict(data, upload_type="resumable"))
     cid = c["id"]
     up = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{V}/{cid}"
-    call("POST", "", url=up, data=open(video, "rb").read(),
-         headers={"Authorization": f"OAuth {TOKEN}", "offset": "0", "file_size": str(size)})
-    for _ in range(90):
-        st = call("GET", cid, {"fields": "status_code,status"})
-        code = st.get("status_code")
-        if code == "FINISHED":
-            break
-        if code in ("ERROR", "EXPIRED"):
-            raise ApiError(f"Instagram could not process the video: {st.get('status')}")
-        time.sleep(10)
-    else:
-        raise ApiError("Instagram took more than 15 minutes to process the video")
+    # Reels over ~30 s often get "400 ProcessingFailedError" here although the video is fine (2026-12-28).
+    # The container's own status decides; if it does not finish, Instagram fetches the video by link instead.
+    minutes = 15
+    try:
+        call("POST", "", url=up, data=open(video, "rb").read(),
+             headers={"Authorization": f"OAuth {TOKEN}", "offset": "0", "file_size": str(size)})
+    except (ApiError, OSError) as e:
+        print(f"upload answered: {e}")
+        minutes = 4
+    if not wait_ready(cid, minutes):
+        if not REPO:
+            raise ApiError("Instagram could not process the video")
+        print("trying again by public link")
+        link, clean = shelf(video)
+        try:
+            cid = call("POST", f"{uid}/media", data=dict(data, video_url=link))["id"]
+            if not wait_ready(cid):
+                raise ApiError("Instagram could not process the video, by upload or by link")
+        finally:
+            clean()
     if not publish:
         return cid, "uploaded and processed (not published)"
     m = call("POST", f"{uid}/media_publish", data={"creation_id": cid})
@@ -158,7 +198,6 @@ if __name__ == "__main__":
                 except ApiError as e:
                     print("NO ", base.split('/')[2], path, str(e)[:160])
     elif cmd == "testupload":  # full upload path with a 4 s test clip, NOT published
-        import subprocess
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=0xffd60a:s=1080x1920:d=4",
                         "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-shortest", "-c:v", "libx264",
                         "-pix_fmt", "yuv420p", "-c:a", "aac", "/tmp/test.mp4"], check=True)
