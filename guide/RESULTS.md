@@ -4,16 +4,16 @@
 
 | | Need | Now |
 |---|---|---|
-| Subscribers | 1,000 | **2,470** ✅ |
+| Subscribers | 1,000 | **2,480** ✅ |
 | Long-video watch hours (365 days) | 4,000 | **141.9** (3.5%) |
-| Or Shorts views (90 days) | 10,000,000 | 43,218 |
+| Or Shorts views (90 days) | 10,000,000 | 43,208 |
 
 At last week's pace (5.1 h/day) the 4,000 h goal is **752 days** away.
 
 ## Last 7 days vs the 7 before
 
 - Long-video watch time: **35.9 h** ▼ (was 60.6 h); long views 447 (was 1075)
-- Shorts views: **10,600** ▲ (was 8,836)
+- Shorts views: **10,590** ▲ (was 8,836)
 - Subscribers: +31 / -7
 
 ## Long videos (last 28 days)
@@ -51,7 +51,7 @@ At last week's pace (5.1 h/day) the 4,000 h goal is **752 days** away.
 
 ## Where long-video views come from (28 days)
 
-- RELATED_VIDEO: 1084
+- RELATED_VIDEO: 1082
 - SUBSCRIBER: 950
 - YT_SEARCH: 50
 - YT_OTHER_PAGE: 43
