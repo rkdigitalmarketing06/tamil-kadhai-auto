@@ -1,4 +1,4 @@
-# Weekly results - data to 2026-12-26 (written 2026-12-28)
+# Weekly results - data to 2026-12-27 (written 2026-12-29)
 
 ## Goal: YouTube Partner Program
 
@@ -6,15 +6,15 @@
 |---|---|---|
 | Subscribers | 1,000 | **2,470** ✅ |
 | Long-video watch hours (365 days) | 4,000 | **141.9** (3.5%) |
-| Or Shorts views (90 days) | 10,000,000 | 43,316 |
+| Or Shorts views (90 days) | 10,000,000 | 43,218 |
 
-At last week's pace (7.4 h/day) the 4,000 h goal is **520 days** away.
+At last week's pace (5.1 h/day) the 4,000 h goal is **752 days** away.
 
 ## Last 7 days vs the 7 before
 
-- Long-video watch time: **52.0 h** ▼ (was 55.5 h); long views 673 (was 1032)
-- Shorts views: **11,619** ▼ (was 12,007)
-- Subscribers: +35 / -7
+- Long-video watch time: **35.9 h** ▼ (was 60.6 h); long views 447 (was 1075)
+- Shorts views: **10,600** ▲ (was 8,836)
+- Subscribers: +31 / -7
 
 ## Long videos (last 28 days)
 
@@ -33,10 +33,10 @@ At last week's pace (7.4 h/day) the 4,000 h goal is **520 days** away.
 
 | Short | Views | Avg watched | Subs | Likes |
 |---|---|---|---|---|
-| ஆன்மா ஏன் வைதரணி நதியை கடக்க வேண்டும்? 🌊 / Puranam shorts | 3,661 | 94% | 16 | 131 |
+| ஆன்மா ஏன் வைதரணி நதியை கடக்க வேண்டும்? 🌊 / Puranam shorts | 3,660 | 94% | 16 | 131 |
 | நடராஜர் ஏன் ஒரு குள்ளனை காலால் மிதிக்கிறார்? 🔥 / Puranam sho | 3,254 | 61% | 9 | 159 |
 | திருதராஷ்டிரன் ஏன் குருடனாக பிறந்தான்? 😳 / Mahabharatham sho | 2,203 | 87% | 1 | 24 |
-| பரசுராமர் - விஷ்ணுவின் ஆறாவது அவதாரம் / வீர நாயகன் 🌿⚔️ / Par | 1,963 | 33% | 6 | 40 |
+| பரசுராமர் - விஷ்ணுவின் ஆறாவது அவதாரம் / வீர நாயகன் 🌿⚔️ / Par | 1,875 | 32% | 5 | 38 |
 | கும்பகர்ணன் ஏன் 6 மாதம் தூங்கினான்? 😳 / Ramayanam shorts | 1,811 | 77% | 1 | 27 |
 | சபரிமலை 18 படிகளின் ரகசியம் என்ன? 😳 / Ayyappan shorts | 1,537 | 59% | 1 | 51 |
 | நடராஜர் ஏன் ஒரு காலை தூக்கி ஆடுகிறார்? 🔥 / Puranam shorts | 1,423 | 60% | 6 | 39 |
@@ -46,7 +46,7 @@ At last week's pace (7.4 h/day) the 4,000 h goal is **520 days** away.
 | திருவாதிரை அன்று ஏன் களி? 🔥 சேந்தனார் கதை / Puranam shorts | 1,065 | 96% | 5 | 39 |
 | சொர்க்கவாசல் ஏன் ஏகாதசி அன்று மட்டும் திறக்கிறது? 🙏 / Purana | 1,063 | 67% | 2 | 28 |
 | அர்ஜுனன் ஏன் 1 வருடம் பெண்ணாக வாழ்ந்தான்? 😳 / Mahabharatham  | 1,059 | 79% | 1 | 21 |
-| Kubera Vilakku Set of 2 / குபேர விளக்கு Pooja Deepam at Rs 3 | 1,035 | 45% | 0 | 2 |
+| Kubera Vilakku Set of 2 / குபேர விளக்கு Pooja Deepam at Rs 3 | 1,031 | 45% | 0 | 2 |
 | RC Stunt Car for Kids / 360° Drift Car வெறும் ₹657 #Shorts # | 955 | 45% | 2 | 3 |
 
 ## Where long-video views come from (28 days)
