@@ -1,0 +1,74 @@
+name: IG alarm clock
+
+# GitHub starts scheduled runs 4 to 8 hours late, so "IG daily post" never ran at 09:45 IST by itself.
+# This alarm starts during the night, waits until 09:45 IST, then starts "IG daily post" and checks
+# that today's reel really went out. If not, it tries again. It never posts anything itself.
+on:
+  schedule:
+    - cron: "17 16 * * *"
+    - cron: "47 17 * * *"
+    - cron: "17 19 * * *"
+    - cron: "41 20 * * *"
+    - cron: "11 22 * * *"
+    - cron: "41 23 * * *"
+    - cron: "19 1 * * *"
+  workflow_dispatch:
+    inputs:
+      check:
+        description: "yes = only show what the alarm would do now"
+        default: ""
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: ig-wake
+  cancel-in-progress: false
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TZ: Asia/Kolkata
+      CHECK: ${{ inputs.check }}
+    steps:
+      - name: Wait for 09:45 IST, start the post, check it
+        run: |
+          now=$(date +%s)
+          target=$(date -d "today 09:45:20" +%s)
+          hour=$(date +%-H)
+          if [ "$hour" -ge 22 ]; then target=$(date -d "tomorrow 09:45:20" +%s); fi
+          day=$(date -d "@$target" +%F)
+          left=$((target - now))
+          echo "now $(date '+%F %H:%M') IST, reel day $day, seconds to wait: $left"
+
+          raw() { gh api "repos/$GH_REPO/contents/$1" -H "Accept: application/vnd.github.raw" 2>/dev/null; }
+          posted() { raw state/ig-posted.json | grep -q "\"$day-reel\""; }
+          queued() { raw "ig-auto/queue/$day-reel.json" >/dev/null; }
+          if posted; then echo "reel of $day: already posted"; elif queued; then echo "reel of $day: waiting in the queue"; else echo "reel of $day: none planned"; fi
+          if [ "$CHECK" = "yes" ]; then exit 0; fi
+          if posted; then exit 0; fi
+
+          # One run may last under 6 hours: wait in two parts when the night is long.
+          if [ "$left" -gt 17400 ]; then
+            sleep 16200
+            gh workflow run ig-wake.yml --ref main
+            exit 0
+          fi
+          if [ "$left" -gt 0 ]; then sleep "$left"; fi
+
+          for try in 1 2 3; do
+            if posted; then echo "posted"; exit 0; fi
+            echo "try $try: starting IG daily post at $(date +%H:%M)"
+            gh workflow run ig-daily.yml --ref main -f mode=post
+            if ! queued; then echo "no reel planned for $day"; exit 0; fi
+            for i in $(seq 1 20); do
+              sleep 60
+              if posted; then echo "posted at $(date +%H:%M)"; exit 0; fi
+            done
+          done
+          echo "today's reel is still not out"; exit 1

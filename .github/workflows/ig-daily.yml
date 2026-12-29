@@ -47,11 +47,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # On 2026-12-29 this step hung for 15 minutes. Each try now has a limit, and a finished reel
+      # (a job with "video") does not need these programs, so a failure here must not stop it.
       - name: Install ffmpeg and fonts
+        timeout-minutes: 12
+        continue-on-error: true
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-noto-core
-          pip install -q edge-tts
+          for i in 1 2 3; do
+            sudo timeout -k 10 60 apt-get update -qq || true
+            sudo timeout -k 10 150 apt-get install -y -qq ffmpeg fonts-noto-core && break
+            sleep 5
+          done
+          timeout 90 pip install -q edge-tts
 
       - name: Reuse videos made in earlier tries today
         uses: actions/cache@v4
