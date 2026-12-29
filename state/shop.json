@@ -1,6 +1,6 @@
 {
- "count": 16,
- "last": "2026-12-29",
+ "count": 17,
+ "last": "2026-12-30",
  "history": [
   {
    "date": "2026-12-12",
@@ -81,7 +81,12 @@
    "date": "2026-12-29",
    "asin": "B0H6PQRYFM",
    "youtube": "https://youtu.be/Xqh_aObi82I"
+  },
+  {
+   "date": "2026-12-30",
+   "asin": "B0HDSTC9GH",
+   "youtube": "https://youtu.be/uPNwY8-bIVs"
   }
  ],
- "next": 10
+ "next": 11
 }
