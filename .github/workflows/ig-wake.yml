@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       check:
-        description: "yes = only show what the alarm would do now"
+        description: "yes = only show what the alarm would do now | start = test both starts now, without waiting"
         default: ""
 
 permissions:
@@ -51,6 +51,11 @@ jobs:
           queued() { raw "ig-auto/queue/$day-reel.json" >/dev/null; }
           if posted; then echo "reel of $day: already posted"; elif queued; then echo "reel of $day: waiting in the queue"; else echo "reel of $day: none planned"; fi
           if [ "$CHECK" = "yes" ]; then exit 0; fi
+          if [ "$CHECK" = "start" ]; then
+            gh workflow run ig-daily.yml --ref main -f mode=post
+            gh workflow run ig-wake.yml --ref main -f check=yes
+            echo "both starts accepted"; exit 0
+          fi
           if posted; then exit 0; fi
 
           # One run may last under 6 hours: wait in two parts when the night is long.
