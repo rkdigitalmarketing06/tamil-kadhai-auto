@@ -1,0 +1,66 @@
+[
+ {
+  "id": "shop1",
+  "prompt": "Real photo of a small Indian shop in Chennai at 11 at night, seen straight from across an empty street. The grey steel rolling shutter is fully closed. Above it a wide blank plain yellow sign board with nothing on it. One street lamp, a parked scooter, a cat sitting on the step. Quiet, empty road, natural night colours, matte, no people."
+ },
+ {
+  "id": "shop2",
+  "prompt": "Real photo of a small Indian shop in Chennai at 11 at night, seen straight from across an empty street. The grey steel rolling shutter is fully closed. Above it a wide blank plain yellow sign board with nothing on it. One street lamp, a parked scooter, a cat sitting on the step. Quiet, empty road, natural night colours, matte, no people."
+ },
+ {
+  "id": "shop3",
+  "prompt": "Real photo of a small Indian shop in Chennai at 11 at night, seen straight from across an empty street. The grey steel rolling shutter is fully closed. Above it a wide blank plain yellow sign board with nothing on it. One street lamp, a parked scooter, a cat sitting on the step. Quiet, empty road, natural night colours, matte, no people."
+ },
+ {
+  "id": "shop4",
+  "prompt": "Real photo of a small Indian shop in Chennai at 11 at night, seen straight from across an empty street. The grey steel rolling shutter is fully closed. Above it a wide blank plain yellow sign board with nothing on it. One street lamp, a parked scooter, a cat sitting on the step. Quiet, empty road, natural night colours, matte, no people."
+ },
+ {
+  "id": "tab1",
+  "prompt": "Real photo taken from directly above, flat lay, of a dark brown wooden bedside table at night. The middle of the table is completely empty bare wood. Only at the edges: a folded yellow cotton cloth in the top right corner, a small steel tumbler at the top left, spectacles at the bottom right, a bunch of keys at the bottom left. Dim warm lamp light from the upper left, soft shadows, matte."
+ },
+ {
+  "id": "tab2",
+  "prompt": "Real photo taken from directly above, flat lay, of a dark brown wooden bedside table at night. The middle of the table is completely empty bare wood. Only at the edges: a folded yellow cotton cloth in the top right corner, a small steel tumbler at the top left, spectacles at the bottom right, a bunch of keys at the bottom left. Dim warm lamp light from the upper left, soft shadows, matte."
+ },
+ {
+  "id": "tab3",
+  "prompt": "Real photo taken from directly above, flat lay, of a dark brown wooden bedside table at night. The middle of the table is completely empty bare wood. Only at the edges: a folded yellow cotton cloth in the top right corner, a small steel tumbler at the top left, spectacles at the bottom right, a bunch of keys at the bottom left. Dim warm lamp light from the upper left, soft shadows, matte."
+ },
+ {
+  "id": "tab4",
+  "prompt": "Real photo taken from directly above, flat lay, of a dark brown wooden bedside table at night. The middle of the table is completely empty bare wood. Only at the edges: a folded yellow cotton cloth in the top right corner, a small steel tumbler at the top left, spectacles at the bottom right, a bunch of keys at the bottom left. Dim warm lamp light from the upper left, soft shadows, matte."
+ },
+ {
+  "id": "cnt1",
+  "prompt": "Real photo taken from directly above, flat lay, of a light brown wooden shop counter in bright morning daylight. The middle is completely empty bare wood. Only at the edges: a folded yellow cotton cloth in the top right corner, a small glass of milk tea at the top left, a pen and a small notebook at the bottom right, a few coins at the bottom left. Soft window light, matte."
+ },
+ {
+  "id": "cnt2",
+  "prompt": "Real photo taken from directly above, flat lay, of a light brown wooden shop counter in bright morning daylight. The middle is completely empty bare wood. Only at the edges: a folded yellow cotton cloth in the top right corner, a small glass of milk tea at the top left, a pen and a small notebook at the bottom right, a few coins at the bottom left. Soft window light, matte."
+ },
+ {
+  "id": "cnt3",
+  "prompt": "Real photo taken from directly above, flat lay, of a light brown wooden shop counter in bright morning daylight. The middle is completely empty bare wood. Only at the edges: a folded yellow cotton cloth in the top right corner, a small glass of milk tea at the top left, a pen and a small notebook at the bottom right, a few coins at the bottom left. Soft window light, matte."
+ },
+ {
+  "id": "cnt4",
+  "prompt": "Real photo taken from directly above, flat lay, of a light brown wooden shop counter in bright morning daylight. The middle is completely empty bare wood. Only at the edges: a folded yellow cotton cloth in the top right corner, a small glass of milk tea at the top left, a pen and a small notebook at the bottom right, a few coins at the bottom left. Soft window light, matte."
+ },
+ {
+  "id": "slp1",
+  "prompt": "Real photo of a middle aged South Indian man in a plain vest sleeping peacefully in bed at night on a yellow pillow, seen from the side, his phone with a dark screen on a wooden bedside table in front. Dim warm lamp light, matte, documentary."
+ },
+ {
+  "id": "slp2",
+  "prompt": "Real photo of a middle aged South Indian man in a plain vest sleeping peacefully in bed at night on a yellow pillow, seen from the side, his phone with a dark screen on a wooden bedside table in front. Dim warm lamp light, matte, documentary."
+ },
+ {
+  "id": "slp3",
+  "prompt": "Real photo of a middle aged South Indian man in a plain vest sleeping peacefully in bed at night on a yellow pillow, seen from the side, his phone with a dark screen on a wooden bedside table in front. Dim warm lamp light, matte, documentary."
+ },
+ {
+  "id": "slp4",
+  "prompt": "Real photo of a middle aged South Indian man in a plain vest sleeping peacefully in bed at night on a yellow pillow, seen from the side, his phone with a dark screen on a wooden bedside table in front. Dim warm lamp light, matte, documentary."
+ }
+]
