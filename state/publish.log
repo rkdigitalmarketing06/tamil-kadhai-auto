@@ -187,3 +187,19 @@ Traceback (most recent call last):
 subprocess.CalledProcessError: Command '['gh', 'release', 'download', 'published-longs', '-p', 'long-1202-shakuni.mp4', '-D', '/home/runner/work/_temp/render/comp-0103-mahabharatham-stories-1hr', '--clobber']' returned non-zero exit status 1.
 
 2027-01-02 00:33 IST  UPLOADED short-0103-rama-setu-squirrel -> https://youtu.be/CGfO1tn8kFs (goes live Sun 03 Jan, 06:15 PM IST)
+2027-01-02 13:39 IST  FAILED comp-0103-mahabharatham-stories-1hr
+Traceback (most recent call last):
+  File "/home/runner/work/tamil-kadhai-auto/tamil-kadhai-auto/cloud/run_due.py", line 595, in main
+    video, chapters = build_video(name, meta, ledger)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/tamil-kadhai-auto/tamil-kadhai-auto/cloud/run_due.py", line 308, in build_video
+    return build_compilation(name, meta, out_dir, ledger or {})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/tamil-kadhai-auto/tamil-kadhai-auto/cloud/run_due.py", line 102, in build_compilation
+    run(["gh", "release", "download", ARCHIVE, "-p", f"{slug}.mp4", "-D", out_dir, "--clobber"])
+  File "/home/runner/work/tamil-kadhai-auto/tamil-kadhai-auto/cloud/run_due.py", line 81, in run
+    subprocess.run(cmd, check=True, **kw)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['gh', 'release', 'download', 'published-longs', '-p', 'long-1202-shakuni.mp4', '-D', '/home/runner/work/_temp/render/comp-0103-mahabharatham-stories-1hr', '--clobber']' returned non-zero exit status 1.
+
